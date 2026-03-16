@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "kind": "ourbox-apps-collection",
+  "collection_id": "compass",
+  "display_name": "Compass Apps Publisher",
+  "apps": [
+    {
+      "app_id": "ourbox-compass",
+      "display_name": "Compass",
+      "source_path": "apps/ourbox-compass",
+      "image_repo": "ghcr.io/techofourown/sw-ourbox-apps-compass/ourbox-compass",
+      "default_tag": "latest"
+    }
+  ],
+  "notes": "Compass ingests one official voter packet per workspace, persists Markdown+YAML artifacts, and exports voter reports."
+}

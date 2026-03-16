@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0f1721">
+    <title>Compass</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+  </head>
+  <body>
+    <div id="app-root" data-app="ourbox-compass">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Guided conversational voting assistant</p>
+          <h1>Compass</h1>
+        </div>
+        <div class="header-actions">
+          <button id="reset-button" class="ghost-button" type="button">Start new</button>
+          <button id="details-button" class="chip-button" type="button" aria-controls="details-sheet" aria-expanded="false">Details</button>
+        </div>
+      </header>
+
+      <main class="screen-shell">
+        <section id="upload-card" class="surface upload-surface">
+          <p class="surface-kicker">One packet per workspace</p>
+          <h2>Start with one official voter packet</h2>
+          <p class="surface-copy">Upload a PDF and Compass will build a packet-derived conversation backbone before asking the first question.</p>
+          <section id="recent-workspaces-section" class="recent-workspaces hidden" aria-label="Recent sessions">
+            <p class="surface-kicker">Recent sessions</p>
+            <h3>Resume where you left off</h3>
+            <div id="recent-workspaces" class="recent-workspaces-list"></div>
+          </section>
+          <label class="upload-control">
+            <span>Choose PDF</span>
+            <input id="pdf-upload" type="file" accept="application/pdf" hidden>
+          </label>
+          <p id="upload-status" class="status-copy">No packet loaded yet.</p>
+        </section>
+
+        <section id="conversation-shell" class="conversation-shell hidden" aria-live="polite">
+          <div class="surface status-bar">
+            <div>
+              <p id="packet-status" class="packet-status">Packet loaded</p>
+              <p id="progress-line" class="progress-line">Phase 1 of 4 • 0 answered</p>
+            </div>
+            <button id="exports-button" class="chip-button" type="button">Exports</button>
+          </div>
+
+          <section class="surface progress-card" aria-label="Conversation progress">
+            <div class="progress-copy">
+              <p id="phase-label" class="surface-kicker">Rapport</p>
+              <h2 id="current-label">Preparing your conversation…</h2>
+              <p id="progress-copy" class="surface-copy">Compass will keep the conversation grounded in the uploaded packet and your explicit answers.</p>
+            </div>
+            <div class="progress-actions">
+              <button id="why-button" class="ghost-button" type="button">Why this?</button>
+              <button id="left-button" class="ghost-button" type="button">How many left?</button>
+              <button id="repeat-button" class="ghost-button" type="button">Repeat</button>
+            </div>
+          </section>
+
+          <section id="preparing-card" class="surface preparing-card hidden">
+            <div class="pulse-dot" aria-hidden="true"></div>
+            <div>
+              <h2>Preparing your conversation…</h2>
+              <p class="surface-copy">Building packet-derived issues, progress state, and the opening rapport prompt.</p>
+            </div>
+          </section>
+
+          <section id="report-ready-card" class="surface report-ready-card hidden" aria-live="polite">
+            <div>
+              <p class="surface-kicker">Report ready</p>
+              <h2 id="report-ready-title">Download your report</h2>
+              <p id="report-ready-copy" class="surface-copy">Your exports are ready. Tap PDF or DOCX to open or download them.</p>
+            </div>
+            <div id="report-actions" class="report-actions"></div>
+          </section>
+
+          <section id="transcript" class="transcript" aria-label="Conversation transcript"></section>
+
+          <section class="surface composer-shell">
+            <div class="composer-top-row">
+              <div class="voice-controls">
+                <button id="voice-toggle" class="chip-button" type="button" aria-pressed="true">Voice on</button>
+                <button id="stop-button" class="ghost-button" type="button" disabled>Stop</button>
+              </div>
+            </div>
+            <label class="sr-only" for="turn-input">Type your answer</label>
+            <div class="composer-input-row">
+              <textarea id="turn-input" rows="2" placeholder="Type your answer or use your phone keyboard dictation…"></textarea>
+            </div>
+            <div class="composer-bottom-row">
+              <p id="composer-status" class="status-copy">Type your answer or use your keyboard dictation.</p>
+              <button id="send-button" class="primary-button" type="button">Send</button>
+            </div>
+            <audio id="assistant-audio" preload="none"></audio>
+          </section>
+        </section>
+      </main>
+
+      <aside id="details-sheet" class="details-sheet hidden" aria-label="Details and exports">
+        <div class="sheet-panel">
+          <div class="sheet-header">
+            <div>
+              <p class="surface-kicker">Secondary details</p>
+              <h2>Packet, memory, and exports</h2>
+            </div>
+            <button id="details-close" class="chip-button" type="button">Close</button>
+          </div>
+          <section class="sheet-section">
+            <h3>Packet summary</h3>
+            <div id="packet-summary" class="sheet-copy"></div>
+          </section>
+          <section class="sheet-section">
+            <h3>Extracted issues</h3>
+            <div id="issue-summary" class="stack-list"></div>
+          </section>
+          <section class="sheet-section">
+            <h3>Saved answers</h3>
+            <div id="answer-summary" class="stack-list"></div>
+          </section>
+          <section class="sheet-section">
+            <h3>User factors</h3>
+            <div id="factor-summary" class="stack-list"></div>
+          </section>
+          <section class="sheet-section">
+            <h3>Exports</h3>
+            <div id="export-summary" class="stack-list"></div>
+          </section>
+          <section class="sheet-section">
+            <h3>Provenance snapshot</h3>
+            <pre id="artifact-summary" class="artifact-box">{}</pre>
+          </section>
+        </div>
+      </aside>
+    </div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

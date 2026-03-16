@@ -1,0 +1,103 @@
+name: Publish Application Images
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.out.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: out
+        name: Build publish matrix from apps-manifest.json
+        run: |
+          python3 - <<'PY' >>"${GITHUB_OUTPUT}"
+          import json
+          from pathlib import Path
+
+          manifest = json.loads(Path("apps-manifest.json").read_text(encoding="utf-8"))
+          include = []
+          for app in manifest["apps"]:
+            include.append(
+              {
+                "app_id": app["app_id"],
+                "display_name": app["display_name"],
+                "source_path": app["source_path"],
+                "image_repo": app["image_repo"],
+                "default_tag": app["default_tag"],
+              }
+            )
+          print(f"matrix={json.dumps({'include': include})}")
+          PY
+
+  publish:
+    needs: matrix
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.matrix.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        name: Build and publish ${{ matrix.display_name }}
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.source_path }}/Dockerfile
+          push: true
+          tags: |
+            ${{ matrix.image_repo }}:${{ matrix.default_tag }}
+            ${{ matrix.image_repo }}:sha-${{ github.sha }}
+      - name: Write publish record
+        env:
+          APP_ID: ${{ matrix.app_id }}
+          DISPLAY_NAME: ${{ matrix.display_name }}
+          SOURCE_PATH: ${{ matrix.source_path }}
+          IMAGE_REPO: ${{ matrix.image_repo }}
+          DEFAULT_TAG: ${{ matrix.default_tag }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+          GITHUB_SHA: ${{ github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          mkdir -p dist
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          record = {
+              "schema": 1,
+              "kind": "ourbox-application-image-publish-record",
+              "app_id": os.environ["APP_ID"],
+              "display_name": os.environ["DISPLAY_NAME"],
+              "image_repo": os.environ["IMAGE_REPO"],
+              "default_tag": os.environ["DEFAULT_TAG"],
+              "pinned_ref": f"{os.environ['IMAGE_REPO']}@{os.environ['DIGEST']}",
+              "digest": os.environ["DIGEST"],
+              "source_path": os.environ["SOURCE_PATH"],
+              "github_sha": os.environ["GITHUB_SHA"],
+              "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+          }
+          out = Path("dist") / f"{os.environ['APP_ID']}.publish-record.json"
+          out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app_id }}-publish-record
+          path: dist/${{ matrix.app_id }}.publish-record.json

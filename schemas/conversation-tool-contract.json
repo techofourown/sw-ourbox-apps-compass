@@ -1,0 +1,44 @@
+{
+  "tools": [
+    {
+      "name": "get_progress",
+      "purpose": "Return the live session progress state."
+    },
+    {
+      "name": "get_current_node",
+      "purpose": "Return the current conversation node and what is still missing."
+    },
+    {
+      "name": "save_biography_memory",
+      "purpose": "Save or update the compact biography memory paragraph."
+    },
+    {
+      "name": "save_issue_answer",
+      "purpose": "Persist a structured issue answer with direction, weight, red-line status, reason, and provenance."
+    },
+    {
+      "name": "save_user_factor",
+      "purpose": "Persist a user-introduced factor or note even if the packet is silent."
+    },
+    {
+      "name": "lookup_packet_topic",
+      "purpose": "Return packet-grounded excerpts or a packet-silent result for a user question."
+    },
+    {
+      "name": "set_clarification_needed",
+      "purpose": "Mark the current node unresolved and record the missing field(s)."
+    },
+    {
+      "name": "mark_node_complete",
+      "purpose": "Mark the current node complete and advance the backbone."
+    },
+    {
+      "name": "is_report_ready",
+      "purpose": "Return whether all required nodes are complete and the report gate can be opened."
+    },
+    {
+      "name": "generate_report",
+      "purpose": "Generate PDF and DOCX exports only after explicit confirmation."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "node_id": "node-housing-and-local-infrastructure",
+  "phase": "packet",
+  "kind": "issue",
+  "label": "Housing and local infrastructure",
+  "prompt": "When positions touch housing and local infrastructure, do you lean supportive, skeptical, or neutral — and how much does it matter to you?",
+  "why_this_matters": "This is one of the packet-derived issues and I need your explicit direction so I do not guess for you.",
+  "completion_rule": {
+    "requires_direction": true,
+    "requires_weight": true,
+    "requires_red_line_status": true,
+    "requires_reason_text": true
+  },
+  "clarification_rule": {
+    "ask_when_direction_missing": true,
+    "ask_when_answer_is_mixed": true
+  },
+  "source_refs": [
+    "segment:page-003"
+  ]
+}

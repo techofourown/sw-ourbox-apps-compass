@@ -1,0 +1,13 @@
+{
+  "answered_count": 4,
+  "total_count": 11,
+  "remaining_count": 7,
+  "current_index": 4,
+  "current_label": "Housing and local infrastructure",
+  "current_phase": "packet",
+  "current_phase_label": "Packet priorities",
+  "phase_index": 2,
+  "phase_count": 4,
+  "awaiting_report_confirmation": false,
+  "completed": false
+}
